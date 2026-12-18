@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fffdf5">
+<title>Quét mã check-in – Ban tổ chức Gieo Lành</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--cream:#fffdf5;--deep:#2d5a1b;--forest:#44652e;--lime:#b9e99a;--leaf:#70bb4a;--sun:#ffe286;--ink:#2a3d1c;--muted:#5d6e52;--line:#dfe8cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px))}
+.logo{display:block;height:60px;width:auto;margin-bottom:6px}
+h1{margin:0 0 4px;font-size:22px;font-weight:800;color:var(--deep)}
+h2{margin:0 0 4px;font-size:16px;font-weight:800;color:var(--deep)}
+p{margin:0 0 10px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 6px 0 rgba(68,101,46,.1)}
+.muted{color:var(--muted);font-size:13.5px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid #cfe0bb;background:#fbfdf6;color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.btn{width:100%;margin-top:12px;background:var(--forest);color:#fff;border:0;border-radius:99px;padding:13px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:3px 4px 0 #cfe9ba}
+.btn:active{transform:translate(2px,2px)}
+.btn:disabled{opacity:.6}
+.btn.alt{background:#fff;color:var(--forest);border:1.5px solid var(--forest);box-shadow:none}
+.err{color:#b3261e;font-weight:600;font-size:13px;margin:10px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.top b{background:var(--lime);color:var(--deep);border-radius:99px;padding:5px 14px;font-size:14px}
+.link{background:none;border:0;color:var(--forest);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px}
+#reader{width:100%;border-radius:16px;overflow:hidden;background:#1d2b14;min-height:60px}
+.result{margin-top:14px;border-radius:22px;padding:18px;text-align:center;border:2px solid transparent}
+.result .ic{font-size:34px;font-weight:800;line-height:1}
+.result .t{margin:6px 0 0;font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.result .s{margin:4px 0 0;font-size:14px}
+.result.ok{background:#e6f6d6;border-color:var(--leaf);color:var(--deep)}
+.result.dup{background:#fff3c4;border-color:#e6b800;color:#5a4500}
+.result.bad{background:#fde3df;border-color:#e0584a;color:#8a1f12}
+.result.wait{background:#f1f3ea;color:var(--muted)}
+.match{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:8px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fbfdf6;font:inherit;text-align:left;cursor:pointer}
+.match span{font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="logo.png" alt="Gieo Lành">
+
+  <section id="login" class="card">
+    <h1>Ban tổ chức</h1>
+    <p class="muted">Nhập mật khẩu để bắt đầu quét mã check-in.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu ban tổ chức" aria-label="Mật khẩu">
+    <button class="btn" id="loginBtn" type="button">Đăng nhập</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top"><b id="cnt">Đã check-in: 0</b><button class="link" id="out" type="button">Đăng xuất</button></div>
+
+    <div class="card">
+      <div id="reader"></div>
+      <button class="btn" id="camBtn" type="button">Bật camera quét mã</button>
+      <p class="muted" style="margin:10px 0 0">Nếu không mở được camera, hãy mở trang này bằng Safari hoặc Chrome (không dùng trình duyệt trong Zalo, Messenger) và cho phép dùng camera.</p>
+    </div>
+
+    <div id="result" class="result" hidden role="status" aria-live="polite"><div class="ic" id="rIc"></div><p class="t" id="rT"></p><p class="s" id="rS"></p></div>
+
+    <div class="card">
+      <h2>Quên mã? Nhập tay</h2>
+      <p class="muted">Gõ mã 6 ký tự hoặc số điện thoại đã đăng ký.</p>
+      <input id="manual" autocomplete="off" inputmode="text" placeholder="Mã hoặc số điện thoại" aria-label="Mã hoặc số điện thoại">
+      <button class="btn alt" id="goBtn" type="button">Check-in</button>
+      <div id="matches"></div>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, get, set, push, query, orderByChild, equalTo, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const STAFF_EMAIL = "ban-to-chuc@gieolanh.app";   // phải trùng email đã tạo trong Firebase Authentication
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
+const $ = id => document.getElementById(id);
+const mask = p => "SĐT ••••••" + String(p || "").slice(-3);
+const hhmm = t => new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+
+/* ---------- đăng nhập ---------- */
+const AUTH_MSG = {
+  "auth/invalid-credential": "Sai mật khẩu, hoặc chưa tạo tài khoản " + STAFF_EMAIL + " trong Firebase Authentication.",
+  "auth/wrong-password": "Sai mật khẩu.",
+  "auth/user-not-found": "Chưa tạo tài khoản " + STAFF_EMAIL + " trong Firebase Authentication.",
+  "auth/operation-not-allowed": "Firebase chưa bật đăng nhập Email/Mật khẩu (Authentication → Sign-in method).",
+  "auth/invalid-api-key": "apiKey trong firebase-config.js chưa đúng.",
+  "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "apiKey trong firebase-config.js chưa đúng.",
+  "auth/network-request-failed": "Không kết nối được tới Firebase. Nếu mạng vẫn ổn, hãy kiểm tra apiKey trong firebase-config.js và mở trang bằng Safari hoặc Chrome.",
+  "auth/too-many-requests": "Đã thử sai nhiều lần, hãy đợi vài phút rồi thử lại.",
+  "auth/invalid-email": "Email ban tổ chức ghi trong trang không hợp lệ."
+};
+async function login(){
+  $("lerr").textContent = "";
+  if (!String(firebaseConfig.apiKey || "").startsWith("AIza")){ $("lerr").textContent = "Bạn chưa dán đúng apiKey vào file firebase-config.js (apiKey thật bắt đầu bằng AIza)."; return; }
+  $("loginBtn").disabled = true;
+  try { await signInWithEmailAndPassword(auth, STAFF_EMAIL, $("pw").value); }
+  catch(e){ $("lerr").textContent = (AUTH_MSG[e.code] || "Chưa đăng nhập được.") + " (" + (e.code || e.message) + ")"; }
+  $("loginBtn").disabled = false;
+}
+$("loginBtn").addEventListener("click", login);
+$("pw").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("out").addEventListener("click", async () => { await stopCam(); signOut(auth); });
+let unsub = null;
+onAuthStateChanged(auth, u => {
+  $("login").hidden = !!u; $("app").hidden = !u;
+  if (u && !unsub) unsub = onValue(ref(db, "counter"), s => { $("cnt").textContent = "Đã check-in: " + (s.val() || 0); });
+  if (!u && unsub){ unsub(); unsub = null; $("pw").value = ""; }
+});
+
+/* ---------- kết quả ---------- */
+function show(kind, title, sub){
+  $("result").hidden = false; $("result").className = "result " + kind;
+  $("rIc").textContent = { ok: "✔", dup: "!", bad: "✕", wait: "…" }[kind];
+  $("rT").textContent = title; $("rS").textContent = sub || "";
+  if (navigator.vibrate && kind !== "wait") navigator.vibrate(kind === "ok" ? 80 : [60, 50, 60]);
+}
+
+/* ---------- check-in một mã ---------- */
+async function checkIn(code){
+  show("wait", "Đang kiểm tra…", "");
+  let didSet = false, out;
+  try {
+    out = await runTransaction(ref(db, "registrations/" + code), cur => {
+      didSet = false;
+      if (cur === null) return cur;           // chưa có dữ liệu cục bộ: để máy chủ đối chiếu rồi thử lại
+      if (cur.checkedIn) return;              // đã check-in: dừng
+      didSet = true; cur.checkedIn = true; cur.checkedAt = Date.now(); return cur;
+    });
+  } catch(e){ show("bad", "Chưa kết nối được", "Kiểm tra mạng rồi thử lại nhé."); return false; }
+  const v = out.snapshot.val();
+  if (v === null){ show("bad", "Mã không hợp lệ", "Kiểm tra lại mã hoặc tìm bằng số điện thoại."); return false; }
+  if (!(out.committed && didSet)){ show("dup", "Mã này đã check-in rồi", v.name + (v.checkedAt ? " · lúc " + hhmm(v.checkedAt) : "")); return false; }
+  try {
+    const n = (await runTransaction(ref(db, "counter"), c => (c || 0) + 1)).snapshot.val();
+    await set(push(ref(db, "checkins")), { name: v.name, info: mask(v.phone), n, ts: Date.now() });
+  } catch(e){ show("bad", "Đã đánh dấu nhưng chưa hiện lên màn hình", v.name + ". Báo ban tổ chức kiểm tra mạng."); return false; }
+  show("ok", v.name, "Check-in thành công · " + mask(v.phone));
+  return true;
+}
+const parseCode = s => { const m = String(s).toUpperCase().replace(/[\s-]/g, "").match(/^(?:GL:?)?([A-HJ-NP-Z2-9]{6})$/); return m ? m[1] : null; };
+const normPhone = s => { let p = String(s).replace(/[\s.\-()]/g, ""); if (p.startsWith("+84")) p = "0" + p.slice(3); else if (p.startsWith("84") && p.length === 11) p = "0" + p.slice(2); return p; };
+
+/* ---------- camera ---------- */
+let scanner = null, running = false, lastText = "", lastAt = 0, locked = false;
+async function onScan(text){
+  const now = Date.now();
+  if (locked || (text === lastText && now - lastAt < 4000)) return;
+  lastText = text; lastAt = now;
+  const code = parseCode(text);
+  if (!code){ show("bad", "Không phải mã Gieo Lành", ""); return; }
+  locked = true; await checkIn(code); setTimeout(() => { locked = false; }, 1200);
+}
+async function startCam(){
+  if (running) return;
+  try {
+    scanner = new Html5Qrcode("reader");
+    await scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: (w, h) => { const s = Math.floor(Math.min(w, h) * 0.75); return { width: s, height: s }; } }, onScan, () => {});
+    running = true; $("camBtn").textContent = "Tắt camera";
+  } catch(e){ show("bad", "Không mở được camera", "Cho phép dùng camera hoặc nhập tay ở bên dưới."); }
+}
+async function stopCam(){
+  if (scanner && running){ try { await scanner.stop(); scanner.clear(); } catch(e){} }
+  running = false; $("camBtn").textContent = "Bật camera quét mã";
+}
+$("camBtn").addEventListener("click", () => running ? stopCam() : startCam());
+
+/* ---------- nhập tay: mã hoặc số điện thoại ---------- */
+async function manual(){
+  const raw = $("manual").value.trim(); $("matches").textContent = "";
+  if (!raw) return;
+  const code = parseCode(raw);
+  if (code){ if (await checkIn(code)) $("manual").value = ""; return; }
+  const phone = normPhone(raw);
+  if (!/^0\d{9}$/.test(phone)){ show("bad", "Chưa đúng định dạng", "Gõ mã 6 ký tự hoặc số điện thoại 10 chữ số."); return; }
+  show("wait", "Đang tìm…", "");
+  let list = [];
+  try { const s = await get(query(ref(db, "registrations"), orderByChild("phone"), equalTo(phone))); s.forEach(c => { list.push({ code: c.key, ...c.val() }); }); }
+  catch(e){ show("bad", "Chưa kết nối được", "Kiểm tra mạng rồi thử lại nhé."); return; }
+  if (!list.length){ show("bad", "Không tìm thấy số này", "Khách có thể chưa đăng ký."); return; }
+  if (list.length === 1){ if (await checkIn(list[0].code)) $("manual").value = ""; return; }
+  show("wait", "Có " + list.length + " đăng ký cùng số này", "Chọn đúng người:");
+  list.forEach(r => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "match";
+    const n = document.createElement("b"); n.textContent = r.name;
+    const st = document.createElement("span"); st.textContent = r.checkedIn ? "đã check-in" : "chưa check-in";
+    b.append(n, st); b.addEventListener("click", async () => { if (await checkIn(r.code)) { $("matches").textContent = ""; $("manual").value = ""; } });
+    $("matches").appendChild(b);
+  });
+}
+$("goBtn").addEventListener("click", manual);
+$("manual").addEventListener("keydown", e => { if (e.key === "Enter") manual(); });
+</script>
+</body>
+</html>

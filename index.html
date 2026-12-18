@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf5">
+<title>Đăng ký tham gia – Gieo Lành</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--cream:#fffdf5;--deep:#2d5a1b;--forest:#44652e;--lime:#b9e99a;--leaf:#70bb4a;--sun:#ffe286;--ink:#2a3d1c;--muted:#5d6e52;--line:#dfe8cf}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+.page{max-width:520px;margin:0 auto;padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+header{padding:calc(22px + env(safe-area-inset-top,0px)) 22px 12px;border-bottom:1px solid #b9b9a8}
+.logo{display:block;height:76px;width:auto}
+nav{display:flex;justify-content:space-between;gap:2px;margin-top:12px;padding-bottom:12px;border-bottom:1px solid #b9b9a8}
+nav a{font-size:11px;font-weight:700;color:var(--deep);text-decoration:none;padding:7px 9px;border-radius:99px;white-space:nowrap}
+nav a.on{background:var(--lime)}
+.hero{padding:26px 22px 0;background-image:radial-gradient(#d5dfc3 1px,transparent 1.3px);background-size:14px 14px}
+.eyebrow{margin:0;font-weight:700;font-size:15px;color:var(--deep)}
+h1{margin:10px 0 0;font-weight:800;color:var(--deep);font-size:36px;line-height:1.15;text-transform:uppercase}
+.hl{display:inline-block;margin:8px 0 0 -4px;padding:2px 22px 6px;background:var(--sun);border-radius:22px;transform:rotate(-2.5deg);color:var(--leaf);font-size:48px;line-height:1.1;font-weight:800}
+.lead{margin:16px 0 0;font-size:14px;color:var(--deep);max-width:34ch}
+.mascot{display:block;width:150px;height:auto;margin:2px 14px -2px auto;position:relative;z-index:1}
+.card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:22px 20px 24px;margin:0 22px;box-shadow:0 7px 0 rgba(68,101,46,.12)}
+.card h2{margin:0 0 2px;font-size:18px;font-weight:800;color:var(--deep)}
+label{display:block;font-weight:700;font-size:13px;color:var(--deep);margin:14px 0 6px}
+input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;padding:13px 16px;border-radius:16px;border:1.5px solid #cfe0bb;background:#fbfdf6;color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+.consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--forest);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;background:var(--forest);color:#fff;border:0;border-radius:99px;padding:15px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:4px 5px 0 #cfe9ba}
+.btn:active{transform:translate(2px,3px);box-shadow:2px 2px 0 #cfe9ba}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:transparent;color:var(--forest);border:1.5px solid var(--forest);box-shadow:none}
+.err{color:#b3261e;font-weight:600;font-size:13px;margin:12px 0 0}
+.ticket{display:none;text-align:center}
+.qr{width:228px;height:228px;margin:16px auto 0;padding:14px;background:#fff;border:2px dashed var(--leaf);border-radius:22px;display:grid;place-items:center;font-size:13px}
+.qr img,.qr canvas{display:block;max-width:100%;height:auto}
+.code{display:inline-block;margin:16px 0 0;background:var(--lime);color:var(--deep);border-radius:14px;padding:6px 18px;font-weight:800;font-size:26px;letter-spacing:.14em}
+.who{margin:14px 0 0;font-size:22px;font-weight:800;color:var(--deep);overflow-wrap:anywhere;line-height:1.2}
+.chip{display:inline-block;margin-top:8px;background:var(--sun);color:var(--deep);border-radius:99px;padding:3px 14px;font-weight:700;font-size:13px}
+.note{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.rib{overflow:hidden;padding:6px 0;margin:34px 0 30px}
+.ribbon{background:var(--forest);color:#fff;transform:rotate(-3deg);margin:14px -20px;padding:16px 28px;font-weight:800;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;text-align:center}
+.steps{padding:22px 22px 36px;text-align:center}
+.steps small{display:block;font-weight:700;font-size:12px;color:var(--deep);text-transform:uppercase}
+.steps h3{margin:8px 0 0;font-size:24px;line-height:1.25;font-weight:800;color:var(--deep)}
+.steps h3 span{display:block;color:var(--leaf)}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;align-items:end}
+.icons img{height:62px;width:auto;max-width:100%;display:block;margin:0 auto 8px}
+.icons p{margin:0;font-size:12px;color:var(--deep);font-weight:500}
+footer{background:var(--forest)}
+.foot{max-width:520px;margin:0 auto;padding:20px 22px calc(24px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer img{height:58px;width:auto;display:block}
+footer p{margin:2px 0 0;color:#e8f3da;font-size:11px}
+.pill{display:inline-flex;gap:8px;align-items:center;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:10px 16px;font-size:12px;font-weight:600;text-decoration:none;box-shadow:3px 4px 0 #fff}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <img class="logo" src="logo.png" alt="Gieo Lành">
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Dự Án Trồng Cây Phi Lợi Nhuận</p>
+    <h1>Đăng ký<br>tham gia</h1>
+    <p class="lead">Điền thông tin để nhận mã QR của bạn. Ngày sự kiện, chỉ cần đưa mã cho ban tổ chức quét là xong.</p>
+    <img class="mascot" src="mascot.png" alt="">
+  </section>
+
+  <section class="card" id="card">
+    <div id="formWrap">
+      <h2>Thông tin người tham gia</h2>
+      <form id="form" novalidate>
+        <label for="name">Họ và tên</label>
+        <input type="text" id="name" maxlength="40" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh">
+        <label for="phone">Số điện thoại</label>
+        <input type="tel" id="phone" inputmode="numeric" maxlength="16" autocomplete="tel" placeholder="Ví dụ: 0912 345 678">
+        <label class="consent"><input type="checkbox" id="ok"><span>Mình đồng ý để Gieo Lành lưu họ tên và số điện thoại, chỉ để xác nhận tham gia và điểm danh tại sự kiện. Bạn dưới 18 tuổi hãy nhờ phụ huynh đăng ký cùng nhé.</span></label>
+        <button class="btn" id="btn" type="submit">Nhận mã QR
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="ticket" id="ticket" aria-live="polite">
+      <h2 style="margin:0;font-size:20px;font-weight:800;color:var(--deep)">Đăng ký thành công!</h2>
+      <div class="qr" id="qr"></div>
+      <div class="code" id="tCode"></div>
+      <p class="who" id="tName"></p>
+      <span class="chip" id="tInfo"></span>
+      <p class="note"><b>Chụp màn hình</b> để lưu mã này. Ngày sự kiện, hãy đưa mã QR (hoặc đọc mã số) cho ban tổ chức nhé.</p>
+      <button class="btn ghost" id="again" type="button">Đăng ký cho bạn khác</button>
+    </div>
+  </section>
+
+</div>
+
+<script type="module">
+import { firebaseConfig } from "./firebase-config.js";
+const $ = id => document.getElementById(id);
+const DB = String(firebaseConfig.databaseURL || "").replace(/\/$/, "");
+const KEY = "gieolanh-ve";
+const AL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // bỏ các ký tự dễ nhầm: 0 O 1 I
+const genCode = () => { const a = new Uint32Array(6); crypto.getRandomValues(a); return Array.from(a, x => AL[x % 32]).join(""); };
+const pretty = c => c.slice(0, 3) + "-" + c.slice(3);
+const fmt = p => (p || "").replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
+const normPhone = s => { let p = s.replace(/[\s.\-()]/g, ""); if (p.startsWith("+84")) p = "0" + p.slice(3); else if (p.startsWith("84") && p.length === 11) p = "0" + p.slice(2); return p; };
+
+async function create(name, phone){
+  if (!DB) throw new Error("Thiếu dòng databaseURL trong file firebase-config.js.");
+  for (let i = 0; i < 6; i++){
+    const code = genCode();
+    const r = await fetch(DB + "/registrations/" + code + ".json", { method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, phone, ts: Date.now(), checkedIn: false }) });
+    if (r.ok) return code;
+    if (r.status !== 401 && r.status !== 403) throw new Error("Firebase trả về lỗi " + r.status + " (kiểm tra lại địa chỉ databaseURL).");   // 401: mã trùng hoặc luật chưa cho ghi
+  }
+  throw new Error("Luật bảo mật Firebase chưa cho phép ghi dữ liệu (lỗi 401). Hãy dán và Xuất bản lại luật mới.");
+}
+function showTicket(t){
+  $("tName").textContent = t.name; $("tInfo").textContent = fmt(t.phone); $("tCode").textContent = pretty(t.code);
+  const q = $("qr"); q.innerHTML = "";
+  if (window.QRCode) new QRCode(q, { text: "GL:" + t.code, width: 196, height: 196, colorDark: "#2d5a1b", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  else q.textContent = "Chưa tạo được hình QR, bạn hãy lưu mã số bên dưới.";
+  $("formWrap").style.display = "none"; $("ticket").style.display = "block";
+}
+try { const old = JSON.parse(localStorage.getItem(KEY) || "null"); if (old && old.code) showTicket(old); } catch(e){}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault(); $("err").textContent = "";
+  const name = $("name").value.trim(), phone = normPhone($("phone").value);
+  if (!name){ $("err").textContent = "Bạn nhập họ và tên giúp mình nhé."; $("name").focus(); return; }
+  if (!/^0\d{9}$/.test(phone)){ $("err").textContent = "Số điện thoại gồm 10 chữ số, bắt đầu bằng 0 nhé."; $("phone").focus(); return; }
+  if (!$("ok").checked){ $("err").textContent = "Bạn tick đồng ý lưu thông tin để tiếp tục nhé."; return; }
+  $("btn").disabled = true;
+  try {
+    const code = await create(name, phone);
+    const t = { code, name, phone };
+    try { localStorage.setItem(KEY, JSON.stringify(t)); } catch(e){}
+    showTicket(t);
+  } catch (err) {
+    $("err").textContent = "Chưa đăng ký được. " + (err instanceof TypeError ? "Không kết nối được tới Firebase (kiểm tra mạng hoặc địa chỉ databaseURL)." : err.message);
+  }
+  $("btn").disabled = false;
+});
+$("again").addEventListener("click", () => {
+  try { localStorage.removeItem(KEY); } catch(e){}
+  $("name").value = ""; $("phone").value = ""; $("ok").checked = false;
+  $("ticket").style.display = "none"; $("formWrap").style.display = "block"; $("name").focus();
+});
+</script>
+</body>
+</html>
